@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth motion-reduce:scroll-auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Знанимум — AI-підбір репетитора</title>
+  <meta name="description" content="Знанимум — платформа, де AI підбирає репетитора під ваші цілі, бюджет і графік.">
+  <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Raleway:wght@700&display=swap">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* Токени дизайн-системи з ЛР №4 — єдине місце, де задані кольори, шрифти, радіуси */
+    tailwind.config = {
+      future: { hoverOnlyWhenSupported: true },
+      theme: { extend: {
+        colors: {
+          brand: { DEFAULT: '#4f46e5', hover: '#3730a3', soft: '#e0e7ff' },
+          ink: { DEFAULT: '#0f172a', muted: '#5b6b80', inverse: '#cbd5e1' },
+          surface: { DEFAULT: '#ffffff', alt: '#f5f7fb' },
+          line: { DEFAULT: '#e2e8f0', strong: '#64748b', dark: '#334155' }
+        },
+        fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], heading: ['Raleway', 'sans-serif'] },
+        borderRadius: { md: '0.75rem', media: 'var(--media-radius)' },
+        /* Медіа-токени: значення живуть у :root (css/style.css), тут лише імена утиліт */
+        maxWidth: { media: 'var(--media-max-w)' },
+        aspectRatio: { '4/3': '4 / 3' },
+        boxShadow: { media: 'var(--media-shadow)' },
+        backgroundImage: { hero: 'linear-gradient(100deg, #faf6f0 0%, #f4f6fb 55%, #eef0fb 100%)' }
+      } }
+    }
+  </script>
+  <!-- Компоненти Tailwind (@layer components + @apply): повторювані набори утиліт зібрано в одному місці.
+       Тут лише утиліти й токени дизайн-системи, власних CSS-властивостей немає -->
+  <style type="text/tailwindcss">
+    @layer components {
+      .section-inner { @apply mx-auto max-w-6xl px-4 py-10 sm:py-12 md:px-6 md:py-14 lg:px-8 lg:py-16; }
+      .section-title { @apply font-heading text-xl font-bold sm:text-2xl md:text-3xl lg:text-4xl; }
+      .card { @apply h-full rounded-md border border-line bg-surface p-4 shadow-sm md:p-5 lg:p-6; }
+      .btn-primary { @apply inline-flex min-h-11 w-full items-center justify-center rounded-md bg-brand px-5 py-2.5 font-semibold text-white transition-colors duration-200 hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 md:w-auto; }
+      .btn-outline { @apply inline-flex min-h-11 w-full items-center justify-center rounded-md border border-brand px-5 py-2.5 font-semibold text-brand transition-colors duration-200 hover:bg-brand-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 md:w-auto; }
+      .nav-link { @apply inline-flex min-h-11 items-center rounded px-1 font-medium text-ink transition-colors duration-200 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand; }
+      .nav-link-mobile { @apply block py-3 font-medium text-ink transition-colors duration-200 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand; }
+      .form-field { @apply mt-1 block w-full rounded-md border border-line-strong bg-surface px-3 py-2.5 transition-colors duration-200 hover:border-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand; }
+      .footer-link { @apply inline-flex min-h-11 items-center rounded text-ink-inverse transition-colors duration-200 hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-ink; }
+    }
+  </style>
+</head>
+<body class="bg-surface font-sans text-ink antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-brand">Перейти до змісту</a>
+
+  <!-- <header>: логотип, <nav>, CTA (компонент Header) -->
+  <header class="border-b border-line bg-surface">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 md:gap-4 md:px-6 md:py-4 lg:px-8">
+
+      <!-- Логотип зліва -->
+      <a href="index.html" class="inline-flex min-h-11 shrink-0 items-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
+        <img src="assets/images/logo-horizontal.png" alt="Знанимум — на головну" width="141" height="40" class="h-10 w-auto">
+      </a>
+
+      <!-- Навігація: на мобільному прихована, з md — горизонтально -->
+      <nav id="site-menu" aria-label="Основна навігація" class="hidden md:ml-2 md:block lg:ml-6">
+        <ul class="flex items-center gap-3 text-sm lg:gap-6 lg:text-base">
+          <li><a href="#benefits" class="nav-link">Переваги</a></li>
+          <li><a href="#services" class="nav-link">Послуги</a></li>
+          <li><a href="#media" class="nav-link">Відео</a></li>
+          <li><a href="#reviews" class="nav-link">Відгуки</a></li>
+          <li><a href="#contacts" class="nav-link">Контакти</a></li>
+        </ul>
+      </nav>
+
+      <!-- CTA справа: «Реєстрація» — з md; «Почати» видно на всіх ширинах (на мобільному — компактна, поруч із гамбургером) -->
+      <a href="#request" class="hidden min-h-11 items-center rounded px-2 text-sm font-medium text-ink transition-colors duration-200 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 md:ml-auto md:inline-flex lg:text-base">Реєстрація</a>
+      <a href="#request" class="ml-auto inline-flex min-h-11 items-center rounded-md bg-brand px-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 md:ml-0 md:px-5 md:text-base">Почати<span class="sr-only md:not-sr-only">&nbsp;підбір</span></a>
+
+      <!-- Гамбургер: лише на мобільному (md:hidden) -->
+      <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"
+              class="inline-flex h-11 w-11 items-center justify-center rounded-md border border-line-strong text-ink transition-colors duration-200 hover:bg-surface-alt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand md:hidden">
+        <span id="menu-label" class="sr-only">Відкрити меню</span>
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path id="menu-icon" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Мобільне меню: hidden за замовчуванням, block після кліку -->
+    <nav id="mobile-menu" aria-label="Мобільна навігація" class="hidden border-t border-line px-4 pb-4 md:hidden">
+      <ul class="flex flex-col">
+        <li><a href="#benefits" class="nav-link-mobile">Переваги</a></li>
+        <li><a href="#services" class="nav-link-mobile">Послуги</a></li>
+        <li><a href="#media" class="nav-link-mobile">Відео</a></li>
+        <li><a href="#reviews" class="nav-link-mobile">Відгуки</a></li>
+        <li><a href="#contacts" class="nav-link-mobile">Контакти</a></li>
+      </ul>
+      <a href="#request" class="nav-link-mobile">Реєстрація</a>
+    </nav>
+  </header>
+
+  <!-- <main>: один на сторінку; єдиний <h1> у Hero, далі h2 → h3 -->
+  <main id="main">
+    <!-- Hero: градієнтний фон; праворуч від тексту (від lg) — анімована ілюстрація з шарів, стилі анімації в css/style.css -->
+    <section aria-labelledby="hero-title" class="bg-hero">
+      <div class="mx-auto grid max-w-7xl items-center gap-8 px-4 py-12 md:px-6 md:py-20 lg:grid-cols-2 lg:gap-12 lg:px-8 lg:py-24">
+        <div class="max-w-xl">
+          <p class="inline-block rounded-full bg-brand-soft px-3 py-1 text-sm font-semibold text-brand">AI-підбір репетитора</p>
+          <h1 id="hero-title" class="mt-4 font-heading text-3xl font-bold sm:text-4xl lg:text-5xl">Знайдіть репетитора, який підходить саме вам</h1>
+          <p class="mt-4 text-base text-ink-muted md:text-lg lg:text-xl">Розкажіть про ціль і рівень, а Знанимум запропонує трьох перевірених репетиторів із вільним часом цього тижня.</p>
+          <p class="mt-8 flex flex-wrap gap-3">
+            <a href="#services" class="btn-primary">Підібрати репетитора</a>
+            <a href="#how" class="btn-outline">Як це працює</a>
+          </p>
+        </div>
+
+        <!-- Ілюстрація складається з шарів .webp; анімація — у css/style.css. Показується від lg -->
+        <div class="hero-art hidden aspect-[692/500] w-full lg:block" role="img" aria-label="Інтерфейс платформи: профіль перевіреного репетитора, розклад і прогрес навчання">
+          <svg class="orbit" viewBox="0 0 692 500" aria-hidden="true">
+            <ellipse class="e1" cx="420" cy="265" rx="285" ry="150" transform="rotate(-14 420 265)"/>
+            <ellipse class="e2" cx="420" cy="270" rx="250" ry="175" transform="rotate(18 420 270)"/>
+          </svg>
+          <div class="wrap l-tablet"><div class="bob"><img src="assets/images/hero/tablet.webp" alt="" width="692" height="500"><span class="sheen"></span></div></div>
+          <div class="wrap obj l-cap"><img src="assets/images/hero/cap.webp" alt="" width="692" height="500" loading="lazy"></div>
+          <div class="wrap obj l-book1"><img src="assets/images/hero/book1.webp" alt="" width="692" height="500" loading="lazy"></div>
+          <div class="wrap obj l-cubes1"><img src="assets/images/hero/cubes1.webp" alt="" width="692" height="500" loading="lazy"></div>
+          <div class="wrap obj l-book2"><img src="assets/images/hero/book2.webp" alt="" width="692" height="500" loading="lazy"></div>
+          <div class="wrap obj l-cubes2"><img src="assets/images/hero/cubes2.webp" alt="" width="692" height="500" loading="lazy"></div>
+          <div class="wrap obj l-compass1"><img src="assets/images/hero/compass1.webp" alt="" width="692" height="500" loading="lazy"></div>
+          <div class="wrap obj l-compass2"><img src="assets/images/hero/compass2.webp" alt="" width="692" height="500" loading="lazy"></div>
+          <div class="wrap obj l-shield"><img src="assets/images/hero/shield.webp" alt="" width="692" height="500" loading="lazy"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="benefits" aria-labelledby="benefits-title" class="bg-surface">
+      <div class="section-inner">
+        <h2 id="benefits-title" class="mb-8 section-title">Чому обирають Знанимум</h2>
+        <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <li><article class="card">
+            <img src="assets/icons/icon-analytics.svg" alt="" width="48" height="48" class="mb-4">
+            <h3 class="font-heading text-lg font-bold">AI-підбір</h3>
+            <p class="mt-2 text-sm text-ink-muted md:text-base">Аналізуємо ваші цілі та пропонуємо найкращі варіанти за кілька хвилин.</p>
+          </article></li>
+          <li><article class="card">
+            <img src="assets/icons/icon-security.svg" alt="" width="48" height="48" class="mb-4">
+            <h3 class="font-heading text-lg font-bold">Перевірені викладачі</h3>
+            <p class="mt-2 text-sm text-ink-muted md:text-base">Кожен репетитор проходить перевірку досвіду та кваліфікації.</p>
+          </article></li>
+          <li><article class="card">
+            <img src="assets/icons/icon-speed.svg" alt="" width="48" height="48" class="mb-4">
+            <h3 class="font-heading text-lg font-bold">Пробний урок</h3>
+            <p class="mt-2 text-sm text-ink-muted md:text-base">Безкоштовне заняття, щоб оцінити формат і викладача.</p>
+          </article></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="services" aria-labelledby="services-title" class="bg-surface-alt">
+      <div class="section-inner">
+        <div class="mb-8 flex items-end justify-between gap-4">
+          <h2 id="services-title" class="section-title">Послуги</h2>
+          <!-- Кнопки каруселі: керують прокруткою списку -->
+          <p class="flex shrink-0 gap-3">
+            <button type="button" id="services-prev" aria-controls="services-track" class="inline-flex h-11 w-11 items-center justify-center rounded-md border border-line-strong bg-surface text-ink transition-colors duration-200 hover:bg-brand-soft disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
+              <span class="sr-only">Попередні послуги</span>
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <button type="button" id="services-next" aria-controls="services-track" class="inline-flex h-11 w-11 items-center justify-center rounded-md border border-line-strong bg-surface text-ink transition-colors duration-200 hover:bg-brand-soft disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
+              <span class="sr-only">Наступні послуги</span>
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </p>
+        </div>
+
+        <!-- Карусель: scroll-snap без бібліотек; список можна гортати тачем, коліщатком і стрілками клавіатури.
+             relative — щоб приховані sr-only підписи кнопок обрізались прокруткою і не розширювали сторінку -->
+        <ul id="services-track" tabindex="0" aria-roledescription="carousel" aria-label="Послуги: гортайте вліво і вправо"
+            class="relative -mx-1 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-1 pb-4 pt-2 motion-reduce:scroll-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
+          <li id="service-1" class="w-72 shrink-0 snap-start sm:w-80" aria-roledescription="slide" aria-label="1 з 6">
+            <article class="group flex h-full flex-col overflow-hidden rounded-md border border-line bg-surface shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+              <img src="assets/images/tutor-match.svg" alt="" width="640" height="360" loading="lazy" class="aspect-video object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+              <div class="flex flex-1 flex-col gap-3 p-4 md:p-5 lg:p-6">
+                <h3 class="font-heading text-lg font-bold">Індивідуальний підбір репетитора</h3>
+                <p class="text-sm text-ink-muted md:text-base">AI аналізує ваші цілі, бюджет і графік та пропонує три варіанти.</p>
+                <p class="text-sm text-ink-muted">2 хв · Онлайн</p>
+                <div class="mt-auto flex flex-wrap items-center justify-between gap-4 pt-2">
+                  <p class="font-semibold">Безкоштовно</p>
+                  <a href="#request" class="btn-primary">Підібрати<span class="sr-only"> — Індивідуальний підбір репетитора</span></a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li id="service-2" class="w-72 shrink-0 snap-start sm:w-80" aria-roledescription="slide" aria-label="2 з 6">
+            <article class="group flex h-full flex-col overflow-hidden rounded-md border border-line bg-surface shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+              <img src="assets/images/tutor-nmt.svg" alt="" width="640" height="360" loading="lazy" class="aspect-video object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+              <div class="flex flex-1 flex-col gap-3 p-4 md:p-5 lg:p-6">
+                <h3 class="font-heading text-lg font-bold">Підготовка до НМТ</h3>
+                <p class="text-sm text-ink-muted md:text-base">Системні заняття за програмою з регулярним контролем прогресу.</p>
+                <p class="text-sm text-ink-muted">60 хв · Онлайн</p>
+                <div class="mt-auto flex flex-wrap items-center justify-between gap-4 pt-2">
+                  <p class="font-semibold">від <data value="450">450 ₴</data></p>
+                  <a href="#request" class="btn-primary">Підібрати<span class="sr-only"> — Підготовка до НМТ</span></a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li id="service-3" class="w-72 shrink-0 snap-start sm:w-80" aria-roledescription="slide" aria-label="3 з 6">
+            <article class="group flex h-full flex-col overflow-hidden rounded-md border border-line bg-surface shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+              <img src="assets/images/tutor-english.svg" alt="" width="640" height="360" loading="lazy" class="aspect-video object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+              <div class="flex flex-1 flex-col gap-3 p-4 md:p-5 lg:p-6">
+                <h3 class="font-heading text-lg font-bold">Розмовна англійська</h3>
+                <p class="text-sm text-ink-muted md:text-base">Практика мовлення з носієм або сертифікованим викладачем.</p>
+                <p class="text-sm text-ink-muted">45 хв · Онлайн / офлайн</p>
+                <div class="mt-auto flex flex-wrap items-center justify-between gap-4 pt-2">
+                  <p class="font-semibold">від <data value="350">350 ₴</data></p>
+                  <a href="#request" class="btn-primary">Підібрати<span class="sr-only"> — Розмовна англійська</span></a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li id="service-4" class="w-72 shrink-0 snap-start sm:w-80" aria-roledescription="slide" aria-label="4 з 6">
+            <article class="group flex h-full flex-col overflow-hidden rounded-md border border-line bg-surface shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+              <img src="assets/images/tutor-math.svg" alt="" width="640" height="360" loading="lazy" class="aspect-video object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+              <div class="flex flex-1 flex-col gap-3 p-4 md:p-5 lg:p-6">
+                <h3 class="font-heading text-lg font-bold">Математика 5–11 класи</h3>
+                <p class="text-sm text-ink-muted md:text-base">Закриваємо прогалини та готуємо до контрольних і олімпіад.</p>
+                <p class="text-sm text-ink-muted">60 хв · Онлайн</p>
+                <div class="mt-auto flex flex-wrap items-center justify-between gap-4 pt-2">
+                  <p class="font-semibold">від <data value="400">400 ₴</data></p>
+                  <a href="#request" class="btn-primary">Підібрати<span class="sr-only"> — Математика 5–11 класи</span></a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li id="service-5" class="w-72 shrink-0 snap-start sm:w-80" aria-roledescription="slide" aria-label="5 з 6">
+            <article class="group flex h-full flex-col overflow-hidden rounded-md border border-line bg-surface shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+              <img src="assets/images/tutor-code.svg" alt="" width="640" height="360" loading="lazy" class="aspect-video object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+              <div class="flex flex-1 flex-col gap-3 p-4 md:p-5 lg:p-6">
+                <h3 class="font-heading text-lg font-bold">Програмування для школярів</h3>
+                <p class="text-sm text-ink-muted md:text-base">Python і основи вебу на практичних проєктах із наставником.</p>
+                <p class="text-sm text-ink-muted">90 хв · Онлайн</p>
+                <div class="mt-auto flex flex-wrap items-center justify-between gap-4 pt-2">
+                  <p class="font-semibold">від <data value="500">500 ₴</data></p>
+                  <a href="#request" class="btn-primary">Підібрати<span class="sr-only"> — Програмування для школярів</span></a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li id="service-6" class="w-72 shrink-0 snap-start sm:w-80" aria-roledescription="slide" aria-label="6 з 6">
+            <article class="group flex h-full flex-col overflow-hidden rounded-md border border-line bg-surface shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+              <img src="assets/images/tutor-evi.svg" alt="" width="640" height="360" loading="lazy" class="aspect-video object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+              <div class="flex flex-1 flex-col gap-3 p-4 md:p-5 lg:p-6">
+                <h3 class="font-heading text-lg font-bold">Підготовка до ЄВІ</h3>
+                <p class="text-sm text-ink-muted md:text-base">Інтенсив із мовлення та тестів з пробними іспитами.</p>
+                <p class="text-sm text-ink-muted">60 хв · Онлайн</p>
+                <div class="mt-auto flex flex-wrap items-center justify-between gap-4 pt-2">
+                  <p class="font-semibold">від <data value="450">450 ₴</data></p>
+                  <a href="#request" class="btn-primary">Підібрати<span class="sr-only"> — Підготовка до ЄВІ</span></a>
+                </div>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="how" aria-labelledby="how-title" class="bg-surface">
+      <div class="section-inner">
+        <h2 id="how-title" class="mb-8 section-title">Як це працює</h2>
+        <ol class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <li class="card">
+            <h3 class="font-heading text-lg font-bold"><span class="mr-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-soft text-brand" aria-hidden="true">1</span>Опишіть ціль</h3>
+            <p class="mt-2 text-sm text-ink-muted md:text-base">Предмет, рівень, бюджет і зручний графік.</p>
+          </li>
+          <li class="card">
+            <h3 class="font-heading text-lg font-bold"><span class="mr-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-soft text-brand" aria-hidden="true">2</span>Отримайте підбір</h3>
+            <p class="mt-2 text-sm text-ink-muted md:text-base">AI пропонує трьох найкращих репетиторів.</p>
+          </li>
+          <li class="card">
+            <h3 class="font-heading text-lg font-bold"><span class="mr-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-soft text-brand" aria-hidden="true">3</span>Почніть навчання</h3>
+            <p class="mt-2 text-sm text-ink-muted md:text-base">Запишіться на пробний урок і обирайте свого викладача.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= МЕДІА: YouTube-відео (embed через <iframe>) =================
+         • <figure> + <figcaption> — семантична обгортка замість "div soup"
+         • aspect-video (16:9) + w-full — iframe тягнеться за шириною контейнера, без фіксованих 560×315
+         • max-w-media / rounded-media / shadow-media — токени з :root (css/style.css)
+         • title — для скрінрідерів; loading="lazy" — відео вантажиться лише біля viewport
+         • sandbox — обмежуємо права стороннього скрипта; youtube-nocookie — без трекінгових cookie до кліку -->
+    <section id="media" aria-labelledby="media-title" class="bg-surface-alt">
+      <div class="section-inner">
+        <h2 id="media-title" class="section-title">Як навчатися ефективно</h2>
+        <p class="mt-4 max-w-2xl text-base text-ink-muted md:text-lg">Регулярна практика важить більше, ніж кількість годин. Коротке відео про те, як займатися так, щоб результат був помітним.</p>
+        <figure class="mx-auto mt-8 w-full max-w-media">
+          <div class="aspect-video w-full overflow-hidden rounded-media bg-ink shadow-media">
+            <iframe class="h-full w-full"
+                    src="https://www.youtube-nocookie.com/embed/f2O6mQkFiiw?rel=0"
+                    title="Відео TED-Ed: як ефективно практикуватися"
+                    loading="lazy"
+                    allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"
+                    allowfullscreen></iframe>
+          </div>
+          <figcaption class="mt-3 text-sm text-ink-muted">Відео TED-Ed англійською — увімкніть субтитри в плеєрі.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="reviews" aria-labelledby="reviews-title" class="bg-surface">
+      <div class="section-inner">
+        <h2 id="reviews-title" class="mb-8 section-title">Відгуки</h2>
+        <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <li><article class="card">
+            <h3 class="sr-only">Відгук: Олена, мама учня</h3>
+            <blockquote>
+              <p class="text-sm md:text-base">«Знайшли репетитора за один день, дитина в захваті.»</p>
+              <footer class="mt-3 text-sm text-ink-muted">Олена, мама учня</footer>
+            </blockquote>
+            <p class="mt-3 font-semibold text-brand"><span class="sr-only">Оцінка 5,0 з 5</span><span aria-hidden="true">★★★★★ 5,0</span></p>
+          </article></li>
+          <li><article class="card">
+            <h3 class="sr-only">Відгук: Максим, випускник</h3>
+            <blockquote>
+              <p class="text-sm md:text-base">«Підготувався до НМТ швидше, ніж очікував.»</p>
+              <footer class="mt-3 text-sm text-ink-muted">Максим, випускник</footer>
+            </blockquote>
+            <p class="mt-3 font-semibold text-brand"><span class="sr-only">Оцінка 4,9 з 5</span><span aria-hidden="true">★★★★★ 4,9</span></p>
+          </article></li>
+          <li><article class="card">
+            <h3 class="sr-only">Відгук: Ірина, студентка</h3>
+            <blockquote>
+              <p class="text-sm md:text-base">«Зручний підбір і прозорі ціни.»</p>
+              <footer class="mt-3 text-sm text-ink-muted">Ірина, студентка</footer>
+            </blockquote>
+            <p class="mt-3 font-semibold text-brand"><span class="sr-only">Оцінка 4,7 з 5</span><span aria-hidden="true">★★★★☆ 4,7</span></p>
+          </article></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Форма реєстрації: id="request" залишено, бо на нього ведуть CTA-кнопки сторінки -->
+    <section id="request" aria-labelledby="request-title" class="bg-surface-alt">
+      <div class="section-inner">
+        <h2 id="request-title" class="section-title">Реєстрація</h2>
+        <p class="mt-4 max-w-xl text-base text-ink-muted md:text-lg">Створіть акаунт — і Знанимум запропонує трьох перевірених репетиторів із вільним часом цього тижня.</p>
+        <form action="#" method="post" aria-labelledby="request-title" aria-describedby="form-note" class="mt-8 grid max-w-xl gap-5">
+          <p id="form-note" class="text-ink-muted">Усі поля обов’язкові для заповнення.</p>
+          <p><label for="name" class="font-medium">Ім’я</label>
+            <input id="name" name="name" type="text" autocomplete="given-name" required class="form-field"></p>
+          <p><label for="email" class="font-medium">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required class="form-field"></p>
+          <p><label for="password" class="font-medium">Пароль</label>
+            <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="password-hint" class="form-field">
+            <span id="password-hint" class="mt-1 block text-sm text-ink-muted">Щонайменше 8 символів.</span></p>
+          <p><label for="role" class="font-medium">Я —</label>
+            <select id="role" name="role" required class="form-field">
+              <option value="" selected disabled>Оберіть варіант</option>
+              <option value="student">учень або студент</option>
+              <option value="parent">один із батьків учня</option>
+            </select></p>
+          <p><label for="subject" class="font-medium">Предмет</label>
+            <select id="subject" name="subject" required class="form-field">
+              <option value="" selected disabled>Оберіть предмет</option>
+              <option value="math">Математика</option>
+              <option value="english">Англійська мова</option>
+              <option value="ukrainian">Українська мова</option>
+              <option value="programming">Програмування</option>
+            </select></p>
+          <p class="flex min-h-11 items-center gap-3">
+            <input id="agree" name="agree" type="checkbox" required class="h-6 w-6 shrink-0 accent-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
+            <label for="agree">Погоджуюсь з <a href="terms.html" class="font-medium text-brand underline hover:text-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">умовами використання</a> та <a href="privacy.html" class="font-medium text-brand underline hover:text-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">політикою конфіденційності</a></label></p>
+          <button type="submit" class="btn-primary">Зареєструватися</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-title" class="bg-surface">
+      <div class="section-inner">
+        <h2 id="faq-title" class="mb-8 section-title">Поради та поширені питання</h2>
+        <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <li><article class="card">
+            <h3 class="font-heading text-lg font-bold">Поради</h3>
+            <p class="mt-2 text-sm text-ink-muted md:text-base">Чітко сформулюйте ціль і заплануйте регулярні заняття.</p>
+          </article></li>
+          <li><details class="card">
+            <summary class="cursor-pointer rounded py-3 font-semibold transition-colors duration-200 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">Скільки коштує пробний урок?</summary>
+            <p class="mt-2 text-sm text-ink-muted md:text-base">Пробний урок безкоштовний.</p>
+          </details></li>
+          <li><details class="card">
+            <summary class="cursor-pointer rounded py-3 font-semibold transition-colors duration-200 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">Чи можна змінити репетитора?</summary>
+            <p class="mt-2 text-sm text-ink-muted md:text-base">Так, у будь-який момент без додаткових оплат.</p>
+          </details></li>
+        </ul>
+      </div>
+    </section>
+    <!-- ================= КОНТАКТИ: Google Maps (<iframe>) + інформація (<aside>) =================
+         • Мапа: <figure> у Grid-колонці; aspect-4/3 (токен з tailwind.config) на мобільному → aspect-video з md, h-full w-full — без переповнення
+         • title + loading="lazy" + sandbox + referrerpolicy — доступність, швидкість і безпека
+         • <aside> поруч — адреса, години роботи й кнопка маршруту
+         • gap у Grid тримає стабільні відступи між картою й aside (менше layout shift) -->
+    <section id="contacts" aria-labelledby="contacts-title" class="bg-surface-alt">
+      <div class="section-inner">
+        <h2 id="contacts-title" class="mb-8 section-title">Контакти та офлайн-заняття</h2>
+        <div class="grid gap-6 lg:grid-cols-3 lg:gap-8">
+          <figure class="lg:col-span-2">
+            <div class="aspect-4/3 w-full overflow-hidden rounded-media border border-line bg-surface-alt shadow-media md:aspect-video">
+              <iframe class="h-full w-full"
+                      src="https://maps.google.com/maps?q=%D0%9B%D1%8C%D0%B2%D1%96%D0%B2%2C%20%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%20%D0%A0%D0%B8%D0%BD%D0%BE%D0%BA&amp;z=16&amp;hl=uk&amp;output=embed"
+                      title="Карта Google: офіс Знанимуму, Львів, площа Ринок"
+                      loading="lazy"
+                      referrerpolicy="no-referrer-when-downgrade"
+                      sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+            </div>
+            <figcaption class="mt-3 text-sm text-ink-muted">Офлайн-заняття проходять у навчальному просторі в центрі Львова.</figcaption>
+          </figure>
+
+          <aside aria-labelledby="visit-title" class="flex flex-col gap-6">
+            <article class="rounded-md border border-line bg-surface p-4 md:p-5 lg:p-6">
+              <h3 id="visit-title" class="font-heading text-lg font-bold">Як нас знайти</h3>
+              <address class="mt-3 flex flex-col gap-1 not-italic text-sm text-ink-muted md:text-base">
+                <span>Львів, площа Ринок</span>
+                <span>Пн–Пт 10:00–20:00, Сб 10:00–16:00</span>
+                <a href="tel:+380000000000" class="inline-flex min-h-11 items-center rounded font-medium text-brand underline hover:text-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">+38 000 000 00 00</a>
+              </address>
+              <p class="mt-4"><a href="https://www.google.com/maps/search/?api=1&amp;query=%D0%9B%D1%8C%D0%B2%D1%96%D0%B2%2C%20%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%20%D0%A0%D0%B8%D0%BD%D0%BE%D0%BA" target="_blank" rel="noopener" class="btn-outline md:w-full">Прокласти маршрут<span class="sr-only"> (відкриється в новій вкладці)</span></a></p>
+            </article>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- <footer>: опис, дві <nav>, <address> (компонент Footer) -->
+  <footer class="bg-ink text-ink-inverse">
+    <div class="mx-auto grid max-w-7xl gap-8 px-4 py-10 md:grid-cols-2 md:gap-10 md:px-6 md:py-12 lg:grid-cols-4 lg:px-8">
+
+      <!-- 1. Логотип і опис -->
+      <section aria-labelledby="f-about">
+        <a href="index.html" class="inline-block rounded font-heading text-2xl font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-ink">Знанимум<span class="sr-only"> — на головну</span></a>
+        <h2 id="f-about" class="sr-only">Про Знанимум</h2>
+        <p class="mt-4 max-w-xs text-sm md:text-base">Платформа, де AI підбирає репетитора під ваші цілі, бюджет і графік.</p>
+      </section>
+
+      <!-- 2. Додаткова навігація -->
+      <nav aria-labelledby="f-nav">
+        <h2 id="f-nav" class="font-heading text-base font-bold text-white">Навігація</h2>
+        <ul class="mt-4 flex flex-col gap-1">
+          <li><a href="#benefits" class="footer-link">Переваги</a></li>
+          <li><a href="#reviews" class="footer-link">Відгуки</a></li>
+          <li><a href="#media" class="footer-link">Відео</a></li>
+          <li><a href="#contacts" class="footer-link">Контакти</a></li>
+        </ul>
+      </nav>
+
+      <!-- 3. Послуги / корисні посилання -->
+      <nav aria-labelledby="f-services">
+        <h2 id="f-services" class="font-heading text-base font-bold text-white">Послуги</h2>
+        <ul class="mt-4 flex flex-col gap-1">
+          <li><a href="#services" class="footer-link">Підбір репетитора</a></li>
+          <li><a href="#services" class="footer-link">Підготовка до НМТ</a></li>
+          <li><a href="#services" class="footer-link">Розмовна англійська</a></li>
+        </ul>
+      </nav>
+
+      <!-- 4. Контакти і соцмережі: іконки SVG (currentColor), назва мережі — у sr-only для скрінрідерів -->
+      <section aria-labelledby="f-contacts">
+        <h2 id="f-contacts" class="font-heading text-base font-bold text-white">Контакти</h2>
+        <address class="mt-4 flex flex-col gap-1 not-italic">
+          <a href="mailto:info@znanymum.example" class="footer-link">info@znanymum.example</a>
+          <a href="tel:+380000000000" class="footer-link">+38 000 000 00 00</a>
+        </address>
+        <ul class="mt-4 flex flex-wrap gap-3" aria-label="Соціальні мережі">
+          <li><a href="https://telegram.org/" target="_blank" rel="noopener" title="Telegram" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line-strong text-ink-inverse transition-colors duration-200 hover:border-white hover:bg-white hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-ink"><span class="sr-only">Telegram (відкриється в новій вкладці)</span><svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M22 3 2 11l6 2.4L19 6l-8.6 9.1.4 5.9 3.4-4 4.6 3.5L22 3Z"/></svg></a></li>
+          <li><a href="https://www.instagram.com/" target="_blank" rel="noopener" title="Instagram" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line-strong text-ink-inverse transition-colors duration-200 hover:border-white hover:bg-white hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-ink"><span class="sr-only">Instagram (відкриється в новій вкладці)</span><svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.3-3.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg></a></li>
+          <li><a href="https://www.youtube.com/" target="_blank" rel="noopener" title="YouTube" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line-strong text-ink-inverse transition-colors duration-200 hover:border-white hover:bg-white hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-ink"><span class="sr-only">YouTube (відкриється в новій вкладці)</span><svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2C2 8.9 2 12 2 12s0 3.1.4 4.8a2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8ZM10 15.2V8.8l5.2 3.2-5.2 3.2Z"/></svg></a></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="border-t border-line-dark">
+      <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-5 text-sm md:flex-row md:items-center md:justify-between md:px-6 lg:px-8">
+        <p><small>© 2026 Знанимум. Усі права захищено.</small></p>
+        <nav aria-label="Юридична інформація">
+          <ul class="flex flex-wrap gap-x-6 gap-y-1">
+            <li><a href="privacy.html" class="footer-link">Політика конфіденційності</a></li>
+            <li><a href="terms.html" class="footer-link">Умови використання</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+    const label = document.getElementById('menu-label');
+    const icon = document.getElementById('menu-icon');
+    const BURGER = 'M4 6h16M4 12h16M4 18h16', CLOSE = 'M6 6l12 12M18 6L6 18';
+
+    function setOpen(open) {
+      menu.classList.toggle('hidden', !open);
+      btn.setAttribute('aria-expanded', String(open));
+      label.textContent = open ? 'Закрити меню' : 'Відкрити меню';
+      icon.setAttribute('d', open ? CLOSE : BURGER);
+    }
+    btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { setOpen(false); btn.focus(); }
+    });
+    /* Фокус пішов з меню (Tab після останнього пункту) — закриваємо меню.
+       relatedTarget = null при кліку мишею на порожнє місце: тоді меню не чіпаємо */
+    menu.addEventListener('focusout', e => {
+      const to = e.relatedTarget;
+      if (to && !menu.contains(to) && to !== btn) setOpen(false);
+    });
+    window.matchMedia('(min-width: 768px)').addEventListener('change', e => { if (e.matches) setOpen(false); });
+  
+    /* Карусель послуг: кнопки гортають на ширину однієї картки; на краях кнопка вимикається */
+    (function () {
+      const track = document.getElementById('services-track');
+      const prev = document.getElementById('services-prev');
+      const next = document.getElementById('services-next');
+      const step = () => track.querySelector('li').getBoundingClientRect().width + 24;
+      const update = () => {
+        prev.disabled = track.scrollLeft <= 1;
+        next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+      };
+      prev.addEventListener('click', () => track.scrollBy({ left: -step() }));
+      next.addEventListener('click', () => track.scrollBy({ left: step() }));
+      track.addEventListener('scroll', update, { passive: true });
+      track.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') { track.scrollBy({ left: step() }); e.preventDefault(); }
+        if (e.key === 'ArrowLeft') { track.scrollBy({ left: -step() }); e.preventDefault(); }
+      });
+      window.addEventListener('resize', update);
+      update();
+    })();
+  </script>
+</body>
+</html>

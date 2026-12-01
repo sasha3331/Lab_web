@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth motion-reduce:scroll-auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Політика конфіденційності — Знанимум</title>
+  <meta name="description" content="Як Знанимум збирає, використовує та захищає персональні дані користувачів.">
+  <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Raleway:wght@700&display=swap">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    /* Ті самі токени дизайн-системи ЛР №4, що й на головній сторінці */
+    tailwind.config = {
+      future: { hoverOnlyWhenSupported: true },
+      theme: { extend: {
+        colors: {
+          brand: { DEFAULT: '#4f46e5', hover: '#3730a3', soft: '#e0e7ff' },
+          ink: { DEFAULT: '#0f172a', muted: '#5b6b80' },
+          surface: { DEFAULT: '#ffffff', alt: '#f5f7fb' },
+          line: '#e2e8f0'
+        },
+        fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], heading: ['Raleway', 'sans-serif'] },
+        borderRadius: { md: '0.75rem' }
+      } }
+    }
+  </script>
+</head>
+<body class="flex min-h-screen flex-col bg-surface-alt font-sans text-ink antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-brand">Перейти до змісту</a>
+
+  <!-- Спрощена шапка: логотип і повернення на лендинг -->
+  <header class="border-b border-line bg-white">
+    <div class="mx-auto flex max-w-3xl items-center justify-between gap-4 px-4 py-3 md:px-6 md:py-4">
+      <a href="index.html" class="inline-flex min-h-11 shrink-0 items-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
+        <img src="assets/images/logo-horizontal.png" alt="Знанимум — на головну" width="141" height="40" class="h-10 w-auto">
+      </a>
+      <a href="index.html" class="inline-flex min-h-11 items-center gap-2 rounded-md border border-brand px-4 py-2 text-sm font-semibold text-brand transition-colors duration-200 hover:bg-brand-soft md:text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>
+        На головну
+      </a>
+    </div>
+  </header>
+
+  <main id="main" class="flex-1">
+    <article aria-labelledby="page-title" class="mx-auto max-w-3xl px-4 py-10 md:px-6 md:py-14">
+      <header>
+        <h1 id="page-title" class="font-heading text-3xl font-bold sm:text-4xl">Політика конфіденційності</h1>
+        <p class="mt-3 text-sm text-ink-muted">Редакція від <time datetime="2026-11-25">25 листопада 2026 року</time></p>
+        <p class="mt-6 text-base text-ink-muted md:text-lg">Цей документ пояснює, які персональні дані ми отримуємо, коли ви залишаєте заявку на підбір репетитора, і як ми їх використовуємо.</p>
+        <p class="mt-4 rounded-md border border-line bg-white p-4 text-sm text-ink-muted">Це навчальний проєкт: «Знанимум» — вигаданий сервіс, а документ є шаблоном і не має юридичної сили.</p>
+      </header>
+
+      <nav aria-labelledby="toc-title" class="mt-8 rounded-md border border-line bg-white p-4 md:p-6">
+        <h2 id="toc-title" class="font-heading text-lg font-bold">Зміст</h2>
+        <ol class="mt-2 list-decimal pl-6">
+            <li><a href="#data" class="inline-flex min-h-11 items-center rounded text-brand underline hover:text-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">Які дані ми збираємо</a></li>
+            <li><a href="#purpose" class="inline-flex min-h-11 items-center rounded text-brand underline hover:text-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">Навіщо ми їх використовуємо</a></li>
+            <li><a href="#storage" class="inline-flex min-h-11 items-center rounded text-brand underline hover:text-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">Зберігання та захист</a></li>
+            <li><a href="#cookies" class="inline-flex min-h-11 items-center rounded text-brand underline hover:text-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">Файли cookie та сторонні сервіси</a></li>
+            <li><a href="#rights" class="inline-flex min-h-11 items-center rounded text-brand underline hover:text-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">Ваші права</a></li>
+            <li><a href="#contacts" class="inline-flex min-h-11 items-center rounded text-brand underline hover:text-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">Контакти</a></li>
+        </ol>
+      </nav>
+
+        <section id="data" aria-labelledby="data-title" class="mt-10 scroll-mt-6">
+          <h2 id="data-title" class="font-heading text-xl font-bold md:text-2xl">Які дані ми збираємо</h2>
+          <ul class="mt-3 list-disc space-y-1 pl-6 text-base leading-relaxed text-ink-muted">
+            <li>ім’я — щоб звертатися до вас;</li>
+            <li>email — щоб надіслати добірку репетиторів;</li>
+            <li>предмет, який вас цікавить, — щоб AI підібрав відповідних викладачів.</li>
+          </ul>
+          <p class="mt-3 text-base leading-relaxed text-ink-muted">Ми не просимо паспортних даних, номерів банківських карток чи інших чутливих відомостей.</p>
+        </section>
+
+        <section id="purpose" aria-labelledby="purpose-title" class="mt-10 scroll-mt-6">
+          <h2 id="purpose-title" class="font-heading text-xl font-bold md:text-2xl">Навіщо ми їх використовуємо</h2>
+          <ul class="mt-3 list-disc space-y-1 pl-6 text-base leading-relaxed text-ink-muted">
+            <li>щоб підібрати трьох репетиторів під вашу ціль;</li>
+            <li>щоб зв’язатися з вами щодо заявки та пробного уроку;</li>
+            <li>щоб покращувати якість підбору (лише в знеособленому вигляді).</li>
+          </ul>
+        </section>
+
+        <section id="storage" aria-labelledby="storage-title" class="mt-10 scroll-mt-6">
+          <h2 id="storage-title" class="font-heading text-xl font-bold md:text-2xl">Зберігання та захист</h2>
+          <p class="mt-3 text-base leading-relaxed text-ink-muted">Дані зберігаються лише стільки, скільки потрібно для обробки заявки, і доступні тільки працівникам, які її обробляють. Ми не продаємо й не передаємо їх третім особам для реклами.</p>
+        </section>
+
+        <section id="cookies" aria-labelledby="cookies-title" class="mt-10 scroll-mt-6">
+          <h2 id="cookies-title" class="font-heading text-xl font-bold md:text-2xl">Файли cookie та сторонні сервіси</h2>
+          <p class="mt-3 text-base leading-relaxed text-ink-muted">На сторінці вбудовано відео YouTube і карту Google. Ці сервіси можуть встановлювати власні cookie відповідно до своїх політик. Відео підключено через youtube-nocookie.com, щоб зменшити відстеження.</p>
+        </section>
+
+        <section id="rights" aria-labelledby="rights-title" class="mt-10 scroll-mt-6">
+          <h2 id="rights-title" class="font-heading text-xl font-bold md:text-2xl">Ваші права</h2>
+          <ul class="mt-3 list-disc space-y-1 pl-6 text-base leading-relaxed text-ink-muted">
+            <li>дізнатися, які ваші дані ми зберігаємо;</li>
+            <li>виправити неточні дані;</li>
+            <li>відкликати згоду та попросити видалити дані.</li>
+          </ul>
+        </section>
+
+        <section id="contacts" aria-labelledby="contacts-title" class="mt-10 scroll-mt-6">
+          <h2 id="contacts-title" class="font-heading text-xl font-bold md:text-2xl">Контакти</h2>
+          <p class="mt-3 text-base leading-relaxed text-ink-muted">З питань щодо персональних даних пишіть на <a href="mailto:info@znanymum.example" class="font-medium text-brand underline hover:text-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">info@znanymum.example</a>.</p>
+        </section>
+
+    </article>
+  </main>
+
+  <footer class="bg-slate-900 text-slate-300">
+    <div class="mx-auto flex max-w-3xl flex-col gap-3 px-4 py-5 text-sm md:flex-row md:items-center md:justify-between md:px-6">
+      <p><small>© 2026 Знанимум. Усі права захищено.</small></p>
+      <nav aria-label="Юридична інформація">
+        <ul class="flex flex-wrap gap-x-6 gap-y-1">
+          <li><a href="index.html" class="inline-flex min-h-11 items-center rounded text-slate-300 transition duration-200 hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 md:min-h-0 md:py-1">Головна</a></li>
+          <li><a href="terms.html" class="inline-flex min-h-11 items-center rounded text-slate-300 transition duration-200 hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 md:min-h-0 md:py-1">Умови використання</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
