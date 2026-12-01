@@ -14,3 +14,4 @@
 ## Технології
 
 HTML5, Tailwind CSS (CDN), JavaScript.
+[Відкрити сайт](https://sasha3331.github.io/Lab_web/)
