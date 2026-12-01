@@ -10,6 +10,7 @@
 - `terms.html` — умови використання
 - `css/style.css` — стилі
 - `js/validation.js` — клієнтська валідація форми реєстрації
+- `js/widget.js` — калькулятор вартості місяця занять (Vanilla JS, без глобальних змінних)
 - `js/plugins.js` — ініціалізація Swiper (відгуки), Fancybox (галерея), Typed.js (Hero)
 - `assets/` — зображення та іконки
 
