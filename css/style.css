@@ -96,3 +96,16 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-art *, .hero-art *::before, .hero-art *::after { animation: none !important; }
 }
+
+/* --- ЛР №10: налаштування Swiper під дизайн-систему (кольори з ЛР №4) --- */
+.reviews-swiper { --swiper-theme-color: #4f46e5; --swiper-navigation-size: 16px; }
+.reviews-swiper .swiper-slide { height: auto; }              /* картки однакової висоти */
+.reviews-swiper .swiper-button-prev,
+.reviews-swiper .swiper-button-next {
+  width: 2.75rem; height: 2.75rem;                           /* мінімальна зона дотику 44px */
+  margin-top: -1.5rem;
+  border: 1px solid #64748b; border-radius: 9999px; background: #fff;
+}
+.reviews-swiper .swiper-button-prev { left: 0.25rem; }
+.reviews-swiper .swiper-button-next { right: 0.25rem; }
+.reviews-swiper .swiper-pagination-bullet { width: 0.75rem; height: 0.75rem; }

@@ -10,6 +10,7 @@
 - `terms.html` — умови використання
 - `css/style.css` — стилі
 - `js/validation.js` — клієнтська валідація форми реєстрації
+- `js/plugins.js` — ініціалізація Swiper (відгуки), Fancybox (галерея), Typed.js (Hero)
 - `assets/` — зображення та іконки
 
 ## Валідація форми
@@ -18,5 +19,5 @@
 
 ## Технології
 
-HTML5, Tailwind CSS (CDN), JavaScript.
+HTML5, Tailwind CSS (CDN), JavaScript, Swiper, Fancybox, Typed.js (через CDN).
 [Відкрити сайт](https://sasha3331.github.io/Lab_web/)

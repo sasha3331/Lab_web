@@ -8,6 +8,9 @@
   <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Raleway:wght@700&display=swap">
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <!-- ЛР №10: стилі Vanilla JS бібліотек (CDN) — в <head>, щоб уникнути FOUC -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
   <link rel="stylesheet" href="css/style.css">
   <script>
     /* Токени дизайн-системи з ЛР №4 — єдине місце, де задані кольори, шрифти, радіуси */
@@ -112,6 +115,8 @@
           <p class="inline-block rounded-full bg-brand-soft px-3 py-1 text-sm font-semibold text-brand">AI-підбір репетитора</p>
           <h1 id="hero-title" class="mt-4 font-heading text-3xl font-bold sm:text-4xl lg:text-5xl">Знайдіть репетитора, який підходить саме вам</h1>
           <p class="mt-4 text-base text-ink-muted md:text-lg lg:text-xl">Розкажіть про ціль і рівень, а Знанимум запропонує трьох перевірених репетиторів із вільним часом цього тижня.</p>
+          <!-- Typed.js: без JS або при prefers-reduced-motion лишається статичне слово -->
+          <p class="mt-4 text-lg font-semibold md:text-xl">Репетитор з <span id="typed" class="text-brand">математики</span></p>
           <p class="mt-8 flex flex-wrap gap-3">
             <a href="#services" class="btn-primary">Підібрати репетитора</a>
             <a href="#how" class="btn-outline">Як це працює</a>
@@ -183,7 +188,7 @@
             class="relative -mx-1 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-1 pb-4 pt-2 motion-reduce:scroll-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
           <li id="service-1" class="w-72 shrink-0 snap-start sm:w-80" aria-roledescription="slide" aria-label="1 з 6">
             <article class="group flex h-full flex-col overflow-hidden rounded-md border border-line bg-surface shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-              <img src="assets/images/tutor-match.svg" alt="" width="640" height="360" loading="lazy" class="aspect-video object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+              <img src="assets/images/tutor-match.webp" alt="" width="960" height="540" loading="lazy" class="aspect-video object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
               <div class="flex flex-1 flex-col gap-3 p-4 md:p-5 lg:p-6">
                 <h3 class="font-heading text-lg font-bold">Індивідуальний підбір репетитора</h3>
                 <p class="text-sm text-ink-muted md:text-base">AI аналізує ваші цілі, бюджет і графік та пропонує три варіанти.</p>
@@ -197,7 +202,7 @@
           </li>
           <li id="service-2" class="w-72 shrink-0 snap-start sm:w-80" aria-roledescription="slide" aria-label="2 з 6">
             <article class="group flex h-full flex-col overflow-hidden rounded-md border border-line bg-surface shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-              <img src="assets/images/tutor-nmt.svg" alt="" width="640" height="360" loading="lazy" class="aspect-video object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+              <img src="assets/images/tutor-nmt.webp" alt="" width="960" height="540" loading="lazy" class="aspect-video object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
               <div class="flex flex-1 flex-col gap-3 p-4 md:p-5 lg:p-6">
                 <h3 class="font-heading text-lg font-bold">Підготовка до НМТ</h3>
                 <p class="text-sm text-ink-muted md:text-base">Системні заняття за програмою з регулярним контролем прогресу.</p>
@@ -211,7 +216,7 @@
           </li>
           <li id="service-3" class="w-72 shrink-0 snap-start sm:w-80" aria-roledescription="slide" aria-label="3 з 6">
             <article class="group flex h-full flex-col overflow-hidden rounded-md border border-line bg-surface shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-              <img src="assets/images/tutor-english.svg" alt="" width="640" height="360" loading="lazy" class="aspect-video object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+              <img src="assets/images/tutor-english.webp" alt="" width="960" height="540" loading="lazy" class="aspect-video object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
               <div class="flex flex-1 flex-col gap-3 p-4 md:p-5 lg:p-6">
                 <h3 class="font-heading text-lg font-bold">Розмовна англійська</h3>
                 <p class="text-sm text-ink-muted md:text-base">Практика мовлення з носієм або сертифікованим викладачем.</p>
@@ -225,7 +230,7 @@
           </li>
           <li id="service-4" class="w-72 shrink-0 snap-start sm:w-80" aria-roledescription="slide" aria-label="4 з 6">
             <article class="group flex h-full flex-col overflow-hidden rounded-md border border-line bg-surface shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-              <img src="assets/images/tutor-math.svg" alt="" width="640" height="360" loading="lazy" class="aspect-video object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+              <img src="assets/images/tutor-math.webp" alt="" width="960" height="540" loading="lazy" class="aspect-video object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
               <div class="flex flex-1 flex-col gap-3 p-4 md:p-5 lg:p-6">
                 <h3 class="font-heading text-lg font-bold">Математика 5–11 класи</h3>
                 <p class="text-sm text-ink-muted md:text-base">Закриваємо прогалини та готуємо до контрольних і олімпіад.</p>
@@ -239,7 +244,7 @@
           </li>
           <li id="service-5" class="w-72 shrink-0 snap-start sm:w-80" aria-roledescription="slide" aria-label="5 з 6">
             <article class="group flex h-full flex-col overflow-hidden rounded-md border border-line bg-surface shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-              <img src="assets/images/tutor-code.svg" alt="" width="640" height="360" loading="lazy" class="aspect-video object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+              <img src="assets/images/tutor-code.webp" alt="" width="960" height="540" loading="lazy" class="aspect-video object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
               <div class="flex flex-1 flex-col gap-3 p-4 md:p-5 lg:p-6">
                 <h3 class="font-heading text-lg font-bold">Програмування для школярів</h3>
                 <p class="text-sm text-ink-muted md:text-base">Python і основи вебу на практичних проєктах із наставником.</p>
@@ -253,7 +258,7 @@
           </li>
           <li id="service-6" class="w-72 shrink-0 snap-start sm:w-80" aria-roledescription="slide" aria-label="6 з 6">
             <article class="group flex h-full flex-col overflow-hidden rounded-md border border-line bg-surface shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-              <img src="assets/images/tutor-evi.svg" alt="" width="640" height="360" loading="lazy" class="aspect-video object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+              <img src="assets/images/tutor-evi.webp" alt="" width="960" height="540" loading="lazy" class="aspect-video object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
               <div class="flex flex-1 flex-col gap-3 p-4 md:p-5 lg:p-6">
                 <h3 class="font-heading text-lg font-bold">Підготовка до ЄВІ</h3>
                 <p class="text-sm text-ink-muted md:text-base">Інтенсив із мовлення та тестів з пробними іспитами.</p>
@@ -315,40 +320,122 @@
       </div>
     </section>
 
-    <section id="reviews" aria-labelledby="reviews-title" class="bg-surface">
+    <!-- ЛР №10: галерея напрямків на Fancybox (елементи з data-fancybox="directions") -->
+    <section id="gallery" aria-labelledby="gallery-title" class="bg-surface">
       <div class="section-inner">
-        <h2 id="reviews-title" class="mb-8 section-title">Відгуки</h2>
-        <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <li><article class="card">
-            <h3 class="sr-only">Відгук: Олена, мама учня</h3>
-            <blockquote>
-              <p class="text-sm md:text-base">«Знайшли репетитора за один день, дитина в захваті.»</p>
-              <footer class="mt-3 text-sm text-ink-muted">Олена, мама учня</footer>
-            </blockquote>
-            <p class="mt-3 font-semibold text-brand"><span class="sr-only">Оцінка 5,0 з 5</span><span aria-hidden="true">★★★★★ 5,0</span></p>
-          </article></li>
-          <li><article class="card">
-            <h3 class="sr-only">Відгук: Максим, випускник</h3>
-            <blockquote>
-              <p class="text-sm md:text-base">«Підготувався до НМТ швидше, ніж очікував.»</p>
-              <footer class="mt-3 text-sm text-ink-muted">Максим, випускник</footer>
-            </blockquote>
-            <p class="mt-3 font-semibold text-brand"><span class="sr-only">Оцінка 4,9 з 5</span><span aria-hidden="true">★★★★★ 4,9</span></p>
-          </article></li>
-          <li><article class="card">
-            <h3 class="sr-only">Відгук: Ірина, студентка</h3>
-            <blockquote>
-              <p class="text-sm md:text-base">«Зручний підбір і прозорі ціни.»</p>
-              <footer class="mt-3 text-sm text-ink-muted">Ірина, студентка</footer>
-            </blockquote>
-            <p class="mt-3 font-semibold text-brand"><span class="sr-only">Оцінка 4,7 з 5</span><span aria-hidden="true">★★★★☆ 4,7</span></p>
-          </article></li>
+        <h2 id="gallery-title" class="section-title">Напрямки навчання</h2>
+        <p class="mt-4 max-w-2xl text-base text-ink-muted md:text-lg">Натисніть на зображення, щоб відкрити галерею: гортайте стрілками або свайпом, масштабуйте колесом миші чи жестом.</p>
+        <ul class="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
+          <li>
+            <a href="assets/images/tutor-math.webp" data-fancybox="directions" data-caption="Математика 5–11 класи" class="group block overflow-hidden rounded-media shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
+              <img src="assets/images/tutor-math.webp" alt="Математика 5–11 класи: відкрити збільшене зображення" width="960" height="540" loading="lazy" class="aspect-video w-full object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+            </a>
+          </li>
+          <li>
+            <a href="assets/images/tutor-english.webp" data-fancybox="directions" data-caption="Розмовна англійська" class="group block overflow-hidden rounded-media shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
+              <img src="assets/images/tutor-english.webp" alt="Розмовна англійська: відкрити збільшене зображення" width="960" height="540" loading="lazy" class="aspect-video w-full object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+            </a>
+          </li>
+          <li>
+            <a href="assets/images/tutor-code.webp" data-fancybox="directions" data-caption="Програмування для школярів" class="group block overflow-hidden rounded-media shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
+              <img src="assets/images/tutor-code.webp" alt="Програмування для школярів: відкрити збільшене зображення" width="960" height="540" loading="lazy" class="aspect-video w-full object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+            </a>
+          </li>
+          <li>
+            <a href="assets/images/tutor-nmt.webp" data-fancybox="directions" data-caption="Підготовка до НМТ" class="group block overflow-hidden rounded-media shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
+              <img src="assets/images/tutor-nmt.webp" alt="Підготовка до НМТ: відкрити збільшене зображення" width="960" height="540" loading="lazy" class="aspect-video w-full object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+            </a>
+          </li>
+          <li>
+            <a href="assets/images/tutor-evi.webp" data-fancybox="directions" data-caption="Підготовка до ЄВІ" class="group block overflow-hidden rounded-media shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
+              <img src="assets/images/tutor-evi.webp" alt="Підготовка до ЄВІ: відкрити збільшене зображення" width="960" height="540" loading="lazy" class="aspect-video w-full object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+            </a>
+          </li>
+          <li>
+            <a href="assets/images/tutor-match.webp" data-fancybox="directions" data-caption="Індивідуальний підбір репетитора" class="group block overflow-hidden rounded-media shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
+              <img src="assets/images/tutor-match.webp" alt="Індивідуальний підбір репетитора: відкрити збільшене зображення" width="960" height="540" loading="lazy" class="aspect-video w-full object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+            </a>
+          </li>
         </ul>
       </div>
     </section>
 
+    <!-- ЛР №10: слайдер відгуків на Swiper.js (ініціалізація — js/plugins.js) -->
+    <section id="reviews" aria-labelledby="reviews-title" class="bg-surface-alt">
+      <div class="section-inner">
+        <h2 id="reviews-title" class="mb-8 section-title">Відгуки</h2>
+        <div class="reviews-swiper swiper px-1 pb-12 pt-1" aria-label="Відгуки клієнтів">
+          <ul class="swiper-wrapper">
+          <li class="swiper-slide">
+            <article class="card">
+              <h3 class="sr-only">Відгук: Олена, мама учня</h3>
+              <blockquote>
+                <p class="text-sm md:text-base">«Знайшли репетитора за один день, дитина в захваті.»</p>
+                <footer class="mt-3 text-sm text-ink-muted">Олена, мама учня</footer>
+              </blockquote>
+              <p class="mt-3 font-semibold text-brand"><span class="sr-only">Оцінка 5,0 з 5</span><span aria-hidden="true">★★★★★ 5,0</span></p>
+            </article>
+          </li>
+          <li class="swiper-slide">
+            <article class="card">
+              <h3 class="sr-only">Відгук: Максим, випускник</h3>
+              <blockquote>
+                <p class="text-sm md:text-base">«Підготувався до НМТ швидше, ніж очікував.»</p>
+                <footer class="mt-3 text-sm text-ink-muted">Максим, випускник</footer>
+              </blockquote>
+              <p class="mt-3 font-semibold text-brand"><span class="sr-only">Оцінка 4,9 з 5</span><span aria-hidden="true">★★★★★ 4,9</span></p>
+            </article>
+          </li>
+          <li class="swiper-slide">
+            <article class="card">
+              <h3 class="sr-only">Відгук: Ірина, студентка</h3>
+              <blockquote>
+                <p class="text-sm md:text-base">«Зручний підбір і прозорі ціни.»</p>
+                <footer class="mt-3 text-sm text-ink-muted">Ірина, студентка</footer>
+              </blockquote>
+              <p class="mt-3 font-semibold text-brand"><span class="sr-only">Оцінка 4,7 з 5</span><span aria-hidden="true">★★★★☆ 4,7</span></p>
+            </article>
+          </li>
+          <li class="swiper-slide">
+            <article class="card">
+              <h3 class="sr-only">Відгук: Андрій, батько учня</h3>
+              <blockquote>
+                <p class="text-sm md:text-base">«Пробний урок допоміг зрозуміти, що викладач нам підходить.»</p>
+                <footer class="mt-3 text-sm text-ink-muted">Андрій, батько учня</footer>
+              </blockquote>
+              <p class="mt-3 font-semibold text-brand"><span class="sr-only">Оцінка 4,8 з 5</span><span aria-hidden="true">★★★★★ 4,8</span></p>
+            </article>
+          </li>
+          <li class="swiper-slide">
+            <article class="card">
+              <h3 class="sr-only">Відгук: Марія, школярка</h3>
+              <blockquote>
+                <p class="text-sm md:text-base">«Англійська стала зрозумілою, а заняття — цікавими.»</p>
+                <footer class="mt-3 text-sm text-ink-muted">Марія, школярка</footer>
+              </blockquote>
+              <p class="mt-3 font-semibold text-brand"><span class="sr-only">Оцінка 5,0 з 5</span><span aria-hidden="true">★★★★★ 5,0</span></p>
+            </article>
+          </li>
+          <li class="swiper-slide">
+            <article class="card">
+              <h3 class="sr-only">Відгук: Тарас, студент</h3>
+              <blockquote>
+                <p class="text-sm md:text-base">«Розклад гнучкий, тож займаюся після пар без стресу.»</p>
+                <footer class="mt-3 text-sm text-ink-muted">Тарас, студент</footer>
+              </blockquote>
+              <p class="mt-3 font-semibold text-brand"><span class="sr-only">Оцінка 4,6 з 5</span><span aria-hidden="true">★★★★☆ 4,6</span></p>
+            </article>
+          </li>
+          </ul>
+          <div class="swiper-button-prev"></div>
+          <div class="swiper-button-next"></div>
+          <div class="swiper-pagination"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- Форма реєстрації: id="request" залишено, бо на нього ведуть CTA-кнопки сторінки -->
-    <section id="request" aria-labelledby="request-title" class="bg-surface-alt">
+    <section id="request" aria-labelledby="request-title" class="bg-surface">
       <div class="section-inner">
         <h2 id="request-title" class="section-title">Реєстрація</h2>
         <p class="mt-4 max-w-xl text-base text-ink-muted md:text-lg">Створіть акаунт — і Знанимум запропонує трьох перевірених репетиторів із вільним часом цього тижня.</p>
@@ -415,7 +502,7 @@
       </div>
     </section>
 
-    <section id="faq" aria-labelledby="faq-title" class="bg-surface">
+    <section id="faq" aria-labelledby="faq-title" class="bg-surface-alt">
       <div class="section-inner">
         <h2 id="faq-title" class="mb-8 section-title">Поради та поширені питання</h2>
         <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -439,7 +526,7 @@
          • title + loading="lazy" + sandbox + referrerpolicy — доступність, швидкість і безпека
          • <aside> поруч — адреса, години роботи й кнопка маршруту
          • gap у Grid тримає стабільні відступи між картою й aside (менше layout shift) -->
-    <section id="contacts" aria-labelledby="contacts-title" class="bg-surface-alt">
+    <section id="contacts" aria-labelledby="contacts-title" class="bg-surface">
       <div class="section-inner">
         <h2 id="contacts-title" class="mb-8 section-title">Контакти та офлайн-заняття</h2>
         <div class="grid gap-6 lg:grid-cols-3 lg:gap-8">
@@ -578,6 +665,11 @@
       update();
     })();
   </script>
+  <!-- ЛР №10: JS бібліотек (CDN) → власна ініціалізація -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"></script>
+  <script src="js/plugins.js"></script>
   <script src="js/validation.js"></script>
 </body>
 </html>
