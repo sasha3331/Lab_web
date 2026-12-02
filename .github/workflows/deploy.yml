@@ -15,6 +15,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Отримати код репозиторію
         uses: actions/checkout@v4
@@ -30,6 +31,16 @@ jobs:
             test -f "$f" || { echo "Відсутній файл: $f"; exit 1; }
           done
           echo "Усі файли на місці"
+
+      - name: Перевірити секрети Netlify
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          if [ -z "$NETLIFY_AUTH_TOKEN" ] || [ -z "$NETLIFY_SITE_ID" ]; then
+            echo "Не задано секрети NETLIFY_AUTH_TOKEN або NETLIFY_SITE_ID (Settings → Secrets and variables → Actions)"
+            exit 1
+          fi
 
       - name: Деплой на Netlify (production)
         env:
