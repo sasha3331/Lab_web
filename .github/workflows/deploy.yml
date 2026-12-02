@@ -1,0 +1,39 @@
+# ЛР №12: CI/CD — автоматичний деплой лендингу «Знанимум» на Netlify
+# Запускається при кожному push у гілку main (і вручну з вкладки Actions).
+name: Deploy to Netlify
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Одночасно виконується лише один деплой; новіший скасовує старіший
+concurrency:
+  group: netlify-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Отримати код репозиторію
+        uses: actions/checkout@v4
+
+      - name: Встановити Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Перевірити наявність ключових файлів
+        run: |
+          for f in index.html css/tailwind.css css/style.css js/plugins.js js/widget.js js/validation.js robots.txt sitemap.xml _headers; do
+            test -f "$f" || { echo "Відсутній файл: $f"; exit 1; }
+          done
+          echo "Усі файли на місці"
+
+      - name: Деплой на Netlify (production)
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          npx --yes netlify-cli@17 deploy --prod --dir=. --message "GitHub Actions ${{ github.sha }}"
