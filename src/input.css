@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .section-inner { @apply mx-auto max-w-6xl px-4 py-10 sm:py-12 md:px-6 md:py-14 lg:px-8 lg:py-16; }
+  .section-title { @apply font-heading text-xl font-bold sm:text-2xl md:text-3xl lg:text-4xl; }
+  .card { @apply h-full rounded-md border border-line bg-surface p-4 shadow-sm md:p-5 lg:p-6; }
+  .btn-primary { @apply inline-flex min-h-11 w-full items-center justify-center rounded-md bg-brand px-5 py-2.5 font-semibold text-white transition-colors duration-200 hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 md:w-auto; }
+  .btn-outline { @apply inline-flex min-h-11 w-full items-center justify-center rounded-md border border-brand px-5 py-2.5 font-semibold text-brand transition-colors duration-200 hover:bg-brand-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 md:w-auto; }
+  .nav-link { @apply inline-flex min-h-11 items-center rounded px-1 font-medium text-ink transition-colors duration-200 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand; }
+  .nav-link-mobile { @apply block py-3 font-medium text-ink transition-colors duration-200 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand; }
+  .form-field { @apply mt-1 block w-full rounded-md border border-line-strong bg-surface px-3 py-2.5 transition-colors duration-200 hover:border-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand; }
+  /* Стани валідації форми: помилка (червоний) та успіх (зелений) */
+  .form-field[aria-invalid="true"] { @apply border-red-600 hover:border-red-600 focus-visible:ring-red-600; }
+  .form-field[data-valid="true"] { @apply border-green-600 hover:border-green-600 focus-visible:ring-green-600; }
+  .form-check { @apply h-6 w-6 shrink-0 rounded accent-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2; }
+  .form-check[aria-invalid="true"] { @apply ring-2 ring-red-600 ring-offset-2; }
+  .form-check[data-valid="true"] { @apply ring-2 ring-green-600 ring-offset-2; }
+  .field-error { @apply mt-1 block min-h-5 text-sm text-red-700; }
+  .footer-link { @apply inline-flex min-h-11 items-center rounded text-ink-inverse transition-colors duration-200 hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-ink; }
+}

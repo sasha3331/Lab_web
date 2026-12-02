@@ -108,4 +108,29 @@
 }
 .reviews-swiper .swiper-button-prev { left: 0.25rem; }
 .reviews-swiper .swiper-button-next { right: 0.25rem; }
-.reviews-swiper .swiper-pagination-bullet { width: 0.75rem; height: 0.75rem; }
+/* ЛР №12: область дотику крапки — 48×48 px (WCAG / Lighthouse), сама крапка лишається 12 px */
+.reviews-swiper .swiper-pagination-bullet {
+  position: relative; width: 48px; height: 48px; margin: 0 !important;
+  background: transparent; opacity: 1;
+}
+.reviews-swiper .swiper-pagination-bullet::after {
+  content: ""; position: absolute; inset: 0; margin: auto;
+  width: 0.75rem; height: 0.75rem; border-radius: 9999px;
+  background: var(--swiper-pagination-bullet-inactive-color, #000); opacity: .35;
+}
+.reviews-swiper .swiper-pagination-bullet-active::after { background: var(--swiper-theme-color); opacity: 1; }
+.reviews-swiper .swiper-pagination-bullet:focus-visible { outline: 2px solid var(--swiper-theme-color); outline-offset: -8px; }
+.reviews-swiper { padding-bottom: 3.5rem !important; }
+
+/* ЛР №12: фасад для iframe (відео, карта) — кнопка поверх порожнього місця під вбудовування */
+.embed-facade {
+  position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 48px; font-weight: 600; color: #fff;
+  background: rgb(15 23 42 / .72); transition: background-color .2s;
+}
+.embed-facade::before {
+  content: ""; width: 0; height: 0; margin-right: .75rem;
+  border-style: solid; border-width: .6rem 0 .6rem 1rem; border-color: transparent transparent transparent #fff;
+}
+.embed-facade:hover { background: rgb(79 70 229 / .85); }
+.embed-facade:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
